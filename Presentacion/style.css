@@ -1,37 +1,35 @@
 :root {
-  /* Fondos claros */
-  --bg: #F3F7FC;
-  --bg-elevated: #FFFFFF;
-  --panel: #FFFFFF;
-  --panel-2: #EAF1F8;
+  /* Base gris medio, suave y descansado para la vista */
+  --bg: #E3E6EA;
+  --bg-elevated: #F0F2F4;
+  --panel: #F8F9FA;
+  --panel-2: #E9EDF1;
 
-  /* Bordes */
-  --border: #DCE5EF;
-  --border-hover: rgba(214, 164, 58, 0.55);
+  /* Bordes y tipografía */
+  --border: #D0D6DC;
+  --border-hover: rgba(201, 164, 92, 0.55);
+  --text: #303943;
+  --muted: #68737F;
 
-  /* Textos */
-  --text: #243B55;
-  --muted: #64748B;
+  /* Dorado champagne, usado solo como acento */
+  --gold: #C9A45C;
+  --gold-hover: #B58E45;
+  --gold-soft: #F3EBDD;
 
-  /* Identidad dorada */
-  --gold: #E6BD65;
-  --gold-hover: #D5A943;
-  --gold-soft: #FBF5E8;
+  /* Azul elegante conservado */
+  --info: #38536F;
+  --info-soft: #E5EBF1;
 
-  /* Información */
-  --info: #3985B5;
-  --info-soft: #E5F2FA;
-
-  /* Estados */
-  --ok: #16845B;
-  --ok-soft: #E5F5ED;
-  --bad: #D64545;
-  --bad-soft: #FCEBEC;
-  --warn: #B7791F;
-  --warn-soft: #FFF4DF;
+  /* Estados suaves y legibles */
+  --ok: #398064;
+  --ok-soft: #E7F0EB;
+  --bad: #B95B5B;
+  --bad-soft: #F5E9E9;
+  --warn: #A77B36;
+  --warn-soft: #F4EFE4;
 
   --radius: 12px;
-  --shadow: 0 5px 18px rgba(36, 59, 85, 0.08);
+  --shadow: 0 5px 16px rgba(48, 57, 67, 0.07);
 }
 
 * {
@@ -962,282 +960,313 @@ body {
 .login-card button:disabled { opacity: 0.6; cursor: wait; transform: none; }
 
 /* =====================================================
-   TEMA CLARO COINOVA - AJUSTES VISUALES GENERALES
-   Se conservan los selectores y funcionalidades originales.
+   COINOVA — ACABADO ELEGANTE, MINIMALISTA Y SUAVE
+   Estos ajustes unifican los tonos que estaban escritos
+   directamente en algunas reglas del CSS original.
    ===================================================== */
 
 body {
-  background: #F3F7FC;
-  color: #243B55;
+  background: #E3E6EA;
+  color: var(--text);
 }
 
-/* Encabezado */
 body > header {
-  background-color: #FFFFFF;
-  border-bottom: 1px solid #DCE5EF;
-  box-shadow: 0 3px 12px rgba(36, 59, 85, 0.07);
+  background: #F0F2F4;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(48, 57, 67, 0.05);
 }
 
-body > header h1,
-.login h1 {
-  background: linear-gradient(90deg, #BD8B25, #E6BD65, #3985B5);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Navegación lateral */
+/* Azul del menú: se conserva, pero un poco más suave */
 aside {
-  background-color: #42617F;
-  border-right: 1px solid #DCE5EF;
+  background: #38536F;
+  border-right: 1px solid #304A65;
 }
 
 aside button {
-  color: #F3F7FC;
+  color: #E8EDF2;
 }
 
 aside button:hover {
-  background-color: #34516E;
+  background: #496681;
   color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 aside button.nav-active {
-  background-color: rgba(230, 189, 101, 0.20);
-  color: #FFE3A1;
-  border-color: #E6BD65;
+  background: rgba(201, 164, 92, 0.19);
+  color: #F1D9A8;
+  border-color: rgba(201, 164, 92, 0.42);
 }
 
-/* Paneles, tarjetas y encabezados de contenido */
+/* Tarjetas y paneles */
 section .card,
 .card-sala,
 .container_header,
 .Card_Reportes,
-.table {
-  background-color: #FFFFFF;
-  color: #243B55;
-  border-color: #DCE5EF;
-  box-shadow: 0 5px 18px rgba(36, 59, 85, 0.07);
+.table,
+.login-card,
+.Modal_Contenido,
+.Modal_Contenido_Reporte {
+  background: #F8F9FA;
+  border-color: var(--border);
+  box-shadow: var(--shadow);
 }
 
-.container_header button,
-.btnTienda {
-  background-color: #EAF1F8;
-  color: #243B55;
-  border-color: #DCE5EF;
-}
-
-.container_header button:hover,
-.btnTienda:hover {
-  background-color: #DCEAF7;
-  color: #243B55;
-}
-
-/* Botones principales */
-#agregarBtn,
-#agregarRepuestoBtn,
-#nuevaOrdenBtn {
-  background-color: #E6BD65;
-  color: #243B55;
-  border-color: #E6BD65;
-}
-
-#agregarBtn:hover,
-#agregarRepuestoBtn:hover,
-#nuevaOrdenBtn:hover {
-  background-color: #D5A943;
-  border-color: #D5A943;
-}
-
-/* Campos de búsqueda y filtros */
-.container_header input[type="search"],
-.filtro_taller {
-  background-color: #F8FAFD;
-  color: #243B55;
-  border-color: #DCE5EF;
-}
-
-.container_header input[type="search"]::placeholder {
-  color: #8493A5;
-}
-
-.container_header input[type="search"]:focus,
-.filtro_taller:focus,
-.filtro_taller:hover {
-  border-color: #D5A943;
+section .card:hover,
+.card-sala:hover {
+  box-shadow: 0 8px 20px rgba(48, 57, 67, 0.10);
 }
 
 /* Tablas */
-.table,
-.table_Reportes {
-  background-color: #FFFFFF;
-}
-
 .table th,
 .table_Reportes th {
-  background-color: #EAF1F8;
-  color: #42617F;
-}
-
-.table td,
-.table_Reportes td {
-  color: #243B55;
+  background: #E9EDF1;
+  color: #526171;
 }
 
 .table tbody tr:hover,
 .table_Reportes tbody tr:hover {
-  background-color: #F3F7FC;
+  background: #F0F2F4;
 }
 
-/* Botones y etiquetas de reportes */
-.btn_reporte {
-  background-color: #FBF5E8;
-  color: #9A6B16;
-  border-color: #E6BD65;
+.table td,
+.table_Reportes td {
+  color: var(--text);
 }
 
-.btn_reporte:hover {
-  background-color: #E6BD65;
-  color: #243B55;
-}
-
-/* Ventanas modales */
-.Modal {
-  background-color: rgba(36, 59, 85, 0.45);
-  backdrop-filter: blur(5px);
-}
-
-.Modal_Contenido,
-.Modal_Contenido_Reporte {
-  background-color: #FFFFFF;
-  color: #243B55;
-  border-color: #DCE5EF;
-  box-shadow: 0 15px 40px rgba(36, 59, 85, 0.15);
-}
-
-.Modal_Contenido h2,
-.Modal_Contenido_Reporte h2,
-.modal-sala-header h2,
-.nombre-sala {
-  color: #42617F;
-}
-
-.Modal_Contenido label {
-  color: #64748B;
-}
-
+/* Campos de búsqueda y formularios */
+.container_header input[type="search"],
 .Modal_Contenido input,
 .Modal_Contenido select,
 .Modal_Contenido textarea,
+.filtro_taller,
+.lista_repuestos,
 .login-card input {
-  background-color: #F8FAFD;
-  color: #243B55;
-  border-color: #DCE5EF;
+  background: #F0F2F4;
+  color: var(--text);
+  border-color: var(--border);
 }
 
+.container_header input[type="search"]:focus,
 .Modal_Contenido input:focus,
 .Modal_Contenido select:focus,
 .Modal_Contenido textarea:focus,
 .login-card input:focus {
-  border-color: #D5A943;
+  border-color: #7890A8;
+  box-shadow: 0 0 0 3px rgba(56, 83, 111, 0.10);
 }
 
+/* Botones secundarios */
+.container_header button,
+.btnTienda,
 .Modal_Contenido button[type="button"],
 .Modal_Contenido_Reporte button {
-  background-color: #EAF1F8;
-  color: #243B55;
-  border-color: #DCE5EF;
+  background: #E9EDF1;
+  color: #35485B;
+  border-color: #D0D6DC;
 }
 
+.container_header button:hover,
+.btnTienda:hover,
 .Modal_Contenido button[type="button"]:hover,
 .Modal_Contenido_Reporte button:hover {
-  background-color: #DCEAF7;
-  border-color: #C5D5E5;
+  background: #DDE4EA;
+  border-color: #AEBBC8;
 }
 
+/* Botones principales: dorado champagne */
+#agregarBtn,
+#agregarRepuestoBtn,
+#nuevaOrdenBtn,
+.login-card button,
 .Modal_Contenido button[type="submit"] {
-  background-color: #E6BD65;
-  color: #243B55;
+  background: #C9A45C;
+  color: #27313B;
+  border-color: #C9A45C;
 }
 
+#agregarBtn:hover,
+#agregarRepuestoBtn:hover,
+#nuevaOrdenBtn:hover,
+.login-card button:hover,
 .Modal_Contenido button[type="submit"]:hover {
-  background-color: #D5A943;
+  background: #B58E45;
+  border-color: #B58E45;
 }
 
-/* Repuestos, listas e historial */
-.lista_repuestos {
-  background-color: #F8FAFD;
-  color: #243B55;
-  border-color: #DCE5EF;
+/* Modales: fondo gris tenue y contenido claro */
+.Modal {
+  background: rgba(39, 49, 59, 0.42);
+  backdrop-filter: blur(5px);
 }
 
-.lista_repuestos li,
-.modal-sala-header {
-  border-color: #DCE5EF;
+.Modal_Contenido h2,
+.Modal_Contenido_Reporte h2,
+.modal-sala-header h2 {
+  color: #38536F;
 }
 
-.total_orden strong,
-#historialCuerpo p strong {
-  color: #A87920;
+.Modal_Contenido_Reporte p,
+.Modal_Contenido_Reporte strong {
+  color: var(--text);
 }
 
 /* Inicio de sesión */
 .login {
-  background: #F3F7FC;
-}
-
-.login-sub {
-  color: #64748B;
-}
-
-.login-card {
-  background: #FFFFFF;
-  color: #243B55;
-  border-color: #DCE5EF;
-  box-shadow: 0 10px 30px rgba(36, 59, 85, 0.10);
+  background: #E3E6EA;
 }
 
 .login-card label {
-  color: #64748B;
-}
-
-.login-card button {
-  background-color: #E6BD65;
-  color: #243B55;
-}
-
-.login-card button:hover {
-  background-color: #D5A943;
+  color: var(--muted);
 }
 
 .login-error {
-  background-color: #FCEBEC;
-  border-color: #F2C5C8;
-  color: #B42336;
+  color: #A94343;
 }
 
-/* Estados conservan sus colores, con fondos suaves */
-.badge-ok,
-.estado.ok {
-  background-color: #E5F5ED;
-  color: #16845B;
+/* Azul para información importante y costos */
+section .card.card-info,
+section .card:has(#Taller-CostoTotal) {
+  border-top-color: #38536F;
 }
 
-.badge-bad,
-.estado.bad {
-  background-color: #FCEBEC;
-  color: #D64545;
+section .card.card-info p,
+section .card:has(#Taller-CostoTotal) p {
+  color: #38536F;
 }
 
-.badge-warn,
-.estado.warn {
-  background-color: #FFF4DF;
-  color: #A66A12;
+/* Estados discretos, sin perder claridad */
+.badge-ok, .estado.ok {
+  background: #E7F0EB;
+  color: #326B53;
+  border-color: #C8DED1;
 }
 
-/* Ajustes para pantallas pequeñas */
-@media (max-width: 768px) {
+.badge-bad, .estado.bad {
+  background: #F5E9E9;
+  color: #A94343;
+  border-color: #E8CCCC;
+}
+
+.badge-warn, .estado.warn {
+  background: #F4EFE4;
+  color: #89662F;
+  border-color: #E7D9B9;
+}
+
+/* Sombras y separadores más delicados */
+.modal-sala-header {
+  border-bottom-color: var(--border);
+}
+
+.lista_repuestos li {
+  border-bottom-color: var(--border);
+}
+
+/* =====================================================
+   AJUSTES FINALES DE RESPONSIVIDAD Y ACCESIBILIDAD
+   ===================================================== */
+
+html { scroll-behavior: smooth; }
+
+button, input, select, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+:focus-visible {
+  outline: 3px solid rgba(56, 83, 111, 0.28);
+  outline-offset: 2px;
+}
+
+img, svg { max-width: 100%; }
+
+.table, .table_Reportes {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+  .container,
+  .container_inventario {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  aside { padding: 18px 12px; }
+  section .dash { padding: 18px; gap: 14px; }
+  .container_header { margin: 18px 18px 0; }
+}
+
+@media (max-width: 680px) {
+  body > header h1 {
+    padding: 14px 12px;
+    font-size: 1.35rem;
+    letter-spacing: 2px;
+  }
+
+  .container,
+  .container_inventario {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+  }
+
   aside {
-    background-color: #42617F;
+    position: relative;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 10px;
+    border-right: 0;
+    border-bottom: 1px solid #304A65;
+  }
+
+  aside button {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+    padding: 10px 13px;
+    font-size: 0.86rem;
+  }
+
+  section .dash {
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    padding: 14px;
+    gap: 12px;
+  }
+
+  section .card { padding: 16px; }
+  section .card p { font-size: 1.6rem; }
+
+  .container_header {
+    margin: 14px 14px 0;
+    padding: 14px;
+    align-items: stretch;
+  }
+
+  .container_header > div {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .container_header input[type="search"] {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .container_header button { flex: 1 1 auto; }
+  .Modal_Contenido, .Modal_Contenido_Reporte, .Modal_Sala_Contenido {
+    width: min(94vw, 560px);
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
