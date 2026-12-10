@@ -1,25 +1,37 @@
 :root {
-  --bg: #0f141f;
-  --bg-elevated: #151c2c;
-  --panel: #1b2436;
-  --panel-2: #243047;
-  --border: rgba(148, 163, 184, 0.16);
-  --border-hover: rgba(245, 184, 61, 0.45);
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --gold: #f5b83d;
-  --gold-hover: #fbbf24;
-  --gold-soft: rgba(245, 184, 61, 0.14);
-  --info: #38bdf8;
-  --info-soft: rgba(56, 189, 248, 0.14);
-  --ok: #10b981;
-  --ok-soft: rgba(16, 185, 129, 0.15);
-  --bad: #f43f5e;
-  --bad-soft: rgba(244, 63, 94, 0.15);
-  --warn: #f59e0b;
-  --warn-soft: rgba(245, 158, 11, 0.15);
+  /* Fondos claros */
+  --bg: #F3F7FC;
+  --bg-elevated: #FFFFFF;
+  --panel: #FFFFFF;
+  --panel-2: #EAF1F8;
+
+  /* Bordes */
+  --border: #DCE5EF;
+  --border-hover: rgba(214, 164, 58, 0.55);
+
+  /* Textos */
+  --text: #243B55;
+  --muted: #64748B;
+
+  /* Identidad dorada */
+  --gold: #E6BD65;
+  --gold-hover: #D5A943;
+  --gold-soft: #FBF5E8;
+
+  /* Información */
+  --info: #3985B5;
+  --info-soft: #E5F2FA;
+
+  /* Estados */
+  --ok: #16845B;
+  --ok-soft: #E5F5ED;
+  --bad: #D64545;
+  --bad-soft: #FCEBEC;
+  --warn: #B7791F;
+  --warn-soft: #FFF4DF;
+
   --radius: 12px;
-  --shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  --shadow: 0 5px 18px rgba(36, 59, 85, 0.08);
 }
 
 * {
@@ -948,3 +960,284 @@ body {
 
 .login-card button:hover { background: var(--gold-hover); transform: translateY(-2px); }
 .login-card button:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+/* =====================================================
+   TEMA CLARO COINOVA - AJUSTES VISUALES GENERALES
+   Se conservan los selectores y funcionalidades originales.
+   ===================================================== */
+
+body {
+  background: #F3F7FC;
+  color: #243B55;
+}
+
+/* Encabezado */
+body > header {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #DCE5EF;
+  box-shadow: 0 3px 12px rgba(36, 59, 85, 0.07);
+}
+
+body > header h1,
+.login h1 {
+  background: linear-gradient(90deg, #BD8B25, #E6BD65, #3985B5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Navegación lateral */
+aside {
+  background-color: #42617F;
+  border-right: 1px solid #DCE5EF;
+}
+
+aside button {
+  color: #F3F7FC;
+}
+
+aside button:hover {
+  background-color: #34516E;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+aside button.nav-active {
+  background-color: rgba(230, 189, 101, 0.20);
+  color: #FFE3A1;
+  border-color: #E6BD65;
+}
+
+/* Paneles, tarjetas y encabezados de contenido */
+section .card,
+.card-sala,
+.container_header,
+.Card_Reportes,
+.table {
+  background-color: #FFFFFF;
+  color: #243B55;
+  border-color: #DCE5EF;
+  box-shadow: 0 5px 18px rgba(36, 59, 85, 0.07);
+}
+
+.container_header button,
+.btnTienda {
+  background-color: #EAF1F8;
+  color: #243B55;
+  border-color: #DCE5EF;
+}
+
+.container_header button:hover,
+.btnTienda:hover {
+  background-color: #DCEAF7;
+  color: #243B55;
+}
+
+/* Botones principales */
+#agregarBtn,
+#agregarRepuestoBtn,
+#nuevaOrdenBtn {
+  background-color: #E6BD65;
+  color: #243B55;
+  border-color: #E6BD65;
+}
+
+#agregarBtn:hover,
+#agregarRepuestoBtn:hover,
+#nuevaOrdenBtn:hover {
+  background-color: #D5A943;
+  border-color: #D5A943;
+}
+
+/* Campos de búsqueda y filtros */
+.container_header input[type="search"],
+.filtro_taller {
+  background-color: #F8FAFD;
+  color: #243B55;
+  border-color: #DCE5EF;
+}
+
+.container_header input[type="search"]::placeholder {
+  color: #8493A5;
+}
+
+.container_header input[type="search"]:focus,
+.filtro_taller:focus,
+.filtro_taller:hover {
+  border-color: #D5A943;
+}
+
+/* Tablas */
+.table,
+.table_Reportes {
+  background-color: #FFFFFF;
+}
+
+.table th,
+.table_Reportes th {
+  background-color: #EAF1F8;
+  color: #42617F;
+}
+
+.table td,
+.table_Reportes td {
+  color: #243B55;
+}
+
+.table tbody tr:hover,
+.table_Reportes tbody tr:hover {
+  background-color: #F3F7FC;
+}
+
+/* Botones y etiquetas de reportes */
+.btn_reporte {
+  background-color: #FBF5E8;
+  color: #9A6B16;
+  border-color: #E6BD65;
+}
+
+.btn_reporte:hover {
+  background-color: #E6BD65;
+  color: #243B55;
+}
+
+/* Ventanas modales */
+.Modal {
+  background-color: rgba(36, 59, 85, 0.45);
+  backdrop-filter: blur(5px);
+}
+
+.Modal_Contenido,
+.Modal_Contenido_Reporte {
+  background-color: #FFFFFF;
+  color: #243B55;
+  border-color: #DCE5EF;
+  box-shadow: 0 15px 40px rgba(36, 59, 85, 0.15);
+}
+
+.Modal_Contenido h2,
+.Modal_Contenido_Reporte h2,
+.modal-sala-header h2,
+.nombre-sala {
+  color: #42617F;
+}
+
+.Modal_Contenido label {
+  color: #64748B;
+}
+
+.Modal_Contenido input,
+.Modal_Contenido select,
+.Modal_Contenido textarea,
+.login-card input {
+  background-color: #F8FAFD;
+  color: #243B55;
+  border-color: #DCE5EF;
+}
+
+.Modal_Contenido input:focus,
+.Modal_Contenido select:focus,
+.Modal_Contenido textarea:focus,
+.login-card input:focus {
+  border-color: #D5A943;
+}
+
+.Modal_Contenido button[type="button"],
+.Modal_Contenido_Reporte button {
+  background-color: #EAF1F8;
+  color: #243B55;
+  border-color: #DCE5EF;
+}
+
+.Modal_Contenido button[type="button"]:hover,
+.Modal_Contenido_Reporte button:hover {
+  background-color: #DCEAF7;
+  border-color: #C5D5E5;
+}
+
+.Modal_Contenido button[type="submit"] {
+  background-color: #E6BD65;
+  color: #243B55;
+}
+
+.Modal_Contenido button[type="submit"]:hover {
+  background-color: #D5A943;
+}
+
+/* Repuestos, listas e historial */
+.lista_repuestos {
+  background-color: #F8FAFD;
+  color: #243B55;
+  border-color: #DCE5EF;
+}
+
+.lista_repuestos li,
+.modal-sala-header {
+  border-color: #DCE5EF;
+}
+
+.total_orden strong,
+#historialCuerpo p strong {
+  color: #A87920;
+}
+
+/* Inicio de sesión */
+.login {
+  background: #F3F7FC;
+}
+
+.login-sub {
+  color: #64748B;
+}
+
+.login-card {
+  background: #FFFFFF;
+  color: #243B55;
+  border-color: #DCE5EF;
+  box-shadow: 0 10px 30px rgba(36, 59, 85, 0.10);
+}
+
+.login-card label {
+  color: #64748B;
+}
+
+.login-card button {
+  background-color: #E6BD65;
+  color: #243B55;
+}
+
+.login-card button:hover {
+  background-color: #D5A943;
+}
+
+.login-error {
+  background-color: #FCEBEC;
+  border-color: #F2C5C8;
+  color: #B42336;
+}
+
+/* Estados conservan sus colores, con fondos suaves */
+.badge-ok,
+.estado.ok {
+  background-color: #E5F5ED;
+  color: #16845B;
+}
+
+.badge-bad,
+.estado.bad {
+  background-color: #FCEBEC;
+  color: #D64545;
+}
+
+.badge-warn,
+.estado.warn {
+  background-color: #FFF4DF;
+  color: #A66A12;
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 768px) {
+  aside {
+    background-color: #42617F;
+  }
+}
