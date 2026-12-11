@@ -3,7 +3,8 @@ require("dotenv").config();
 const express = require("express");
 const path = require("path");
 const { obtenerConexion } = require("./Datos/conexion");
-const salaDatos = require("./Datos/Sala_db")
+const salaDatos = require("./Datos/Sala_db");
+const inventarioDatos = require("./Datos/inventario_db");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -82,6 +83,19 @@ app.get("/api/salas/:nombre/maquinas", async (req, res) => {
 
 /* Inventario, Agregar, Eliminar y Editar Maquinas */
 
+app.get("/api/inventario", async (req, res) => {
+    try {
+        const maquinas = await
+        inventarioDatos.ObtenerMaquinas();
+
+        const repuestos = await
+        inventarioDatos.ObtenerRepuestos();
+            res.json({ maquinas, repuestos })
+    } catch (error) {
+        console.error("Error al obtener inventario", error);
+        res.status(500).json({error: error.message});
+    }
+});
 
 // 6. Encender el servidor
 app.listen(PORT, () => {
