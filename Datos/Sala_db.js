@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+const {sql, obtenerConexion} = require("./conexion"); 
+=======
  const {sql, obtenerConexion} = require("./conexion"); 
+>>>>>>> 1b726fdc71c0a44ae9c6235d1780a16ae75dffa0
 
  async function ObtenerSalas() {
     const pool = await obtenerConexion();

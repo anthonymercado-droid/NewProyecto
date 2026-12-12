@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Coinova | Inicio de Sesión</title>
+</head>
+<body>
+    <main class="login">
+        <h1>Coinova</h1>
+        <p class="login-sub">Inicia sesion para continuar</p>
+
+        <form id="formLogin" class="login-card" novalidate>
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="usuario" name="usuario" autocomplete="username" autofocus required>
+
+            <label for="clave">Contraseña:</label>
+            <input type="password" id="clave" name="clave" autocomplete="current-password" required>
+
+            <p id="errorLogin" class="login-error" role="alert" hidden></p>
+
+            <button type="submit" id="entrarBtn">Entrar</button>
+        </form>
+    </main>
+
+    <script src="js/login.js"></script>
+    
+</body>
+</html>
