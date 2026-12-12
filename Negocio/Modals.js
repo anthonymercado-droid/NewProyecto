@@ -2,6 +2,7 @@
 const modal_maquina = document.getElementById("Modal_Maquina");
 const modal_repuesto = document.getElementById("Modal_Repuesto");
 const modal_reporte = document.getElementById("Modal_Reporte")
+const modal_taller = document.getElementById("modal_orden")
 
 //Maquina
 function abrir_modal_maquina() {
@@ -32,6 +33,15 @@ function cerrar_modal_reporte() {
     if (modal_reporte) modal_reporte.style.display = "none";
 }
 
+//Taller
+
+function abrir_modal_taller() {
+    if (modal_taller) modal_taller.style.display = "flex";
+}
+
+function cerrar_modal_taller() {
+    if (modal_taller) modal_taller.display = "none";
+}
 
 
 // Cerrar cualquier modal al hacer clic en el fondo oscuro
@@ -39,6 +49,7 @@ window.addEventListener("click", (e) => {
     if (e.target === modal_maquina) cerrar_modal_maquina();
     if (e.target === modal_repuesto) cerrar_modal_repuesto();
     if (e.target === modal_reporte) cerrar_modal_reporte();
+    if (e.target === modal_taller) cerrar_modal_taller();
 });
 
 //Maquinas
@@ -66,5 +77,11 @@ const cerrar_reporte = document.getElementById("cerrar_modal_reporte")
 if (cerrar_reporte) cerrar_reporte.addEventListener("click", cerrar_modal_reporte)
 
 
+//Taller
 
+const abrir_taller = document.getElementById("nuevaOrdenBtn");
+if (modal_taller) abrir_reporte.addEventListener("click", abrir_modal_reporte);
+
+const cerrar_taller = document.getElementById("cancelar_orden");
+if (modal_taller) cerrar_reporte.addEventListener("click", cerrar_modal_reporte);
 
