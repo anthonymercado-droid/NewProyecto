@@ -1,30 +1,71 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COINOVA | Innovación & Monedas</title>
     <link rel="stylesheet" href="style.css">
-    <title>Coinova | Inicio de Sesión</title>
 </head>
+
 <body>
-    <main class="login">
-        <h1>Coinova</h1>
-        <p class="login-sub">Inicia sesion para continuar</p>
+    <header>
+        <h1>COINOVA</h1>
+        <hr>
+    </header>
 
-        <form id="formLogin" class="login-card" novalidate>
-            <label for="usuario">Usuario:</label>
-            <input type="text" id="usuario" name="usuario" autocomplete="username" autofocus required>
+    <main class="container">
+        <aside>
+            <button type="button" id="tallerBtn">Taller</button>
+            <!--<button type="button" id="reportesBtn">Reportes</button>-->
+            <button type="button" id="inventarioBtn">Inventario</button>
+            <!--<button type="button" id="clientesBtn">Clientes</button>-->
+            <button type="button" id="volverBtn">Volver al menu</button>
+        </aside>
 
-            <label for="clave">Contraseña:</label>
-            <input type="password" id="clave" name="clave" autocomplete="current-password" required>
+        <section>
+            <div class="dash">
 
-            <p id="errorLogin" class="login-error" role="alert" hidden></p>
-
-            <button type="submit" id="entrarBtn">Entrar</button>
-        </form>
+                <div class="card">
+                    <h2 id="Nombre_Tienda">--</h2>
+                    <div class="Card_Reportes">
+                        <table id="table_Reportes" class="table_Reportes">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Cant_Maquinas</th>
+                                    <th><button type="button" id="abrir_modal_reporte" class="btn_reporte">Historial</button></th>
+                                </tr>
+                                </thead>
+                                <tbody id="cuerpo-tabla">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+        </section>
     </main>
 
-    <script src="../Negocio/login.js"></script>
-    
+
+    <!--Modal para los reportes-->
+
+    <div id="Modal_Reporte" class="Modal">
+        <div class="Modal_Contenido_Reporte">
+            <h2>Detalle del Reporte</h2>
+
+            <p><strong>Cliente:</strong> <span id="modal-cliente"></span></p>
+            <p><strong>Técnico:</strong> <span id="modal-tecnico"></span></p>
+            <p><strong>Asunto:</strong> <span id="modal-asunto"></span></p>
+            <p><strong>Descripción completa:</strong></p>
+            <p id="modal-descripcion"></p>
+
+            <button type="button" id="cerrar_modal_reporte">cerrar</button>
+        </div>
+    </div>
+
+    <script src="../Negocio/app.js"></script>
+    <script src="../Negocio/botones_menu.js"></script>
+    <script src="../Negocio/Modals.js"></script>
 </body>
+
 </html>

@@ -3,6 +3,7 @@ const modal_maquina = document.getElementById("Modal_Maquina");
 const modal_repuesto = document.getElementById("Modal_Repuesto");
 const modal_reporte = document.getElementById("Modal_Reporte")
 const modal_taller = document.getElementById("modal_orden")
+const modal_registro = document.getElementById("Modal_Registro")
 
 //Maquina
 function abrir_modal_maquina() {
@@ -40,7 +41,17 @@ function abrir_modal_taller() {
 }
 
 function cerrar_modal_taller() {
-    if (modal_taller) modal_taller.display = "none";
+    if (modal_taller) modal_taller.style.display = "none";
+}
+
+//Login
+
+function abrir_modal_registro() {
+    if (modal_registro) modal_registro.style.display = "flex";
+}
+
+function cerrar_modal_registro() {
+    if (modal_registro) modal_registro.style.display = "none";
 }
 
 
@@ -50,6 +61,7 @@ window.addEventListener("click", (e) => {
     if (e.target === modal_repuesto) cerrar_modal_repuesto();
     if (e.target === modal_reporte) cerrar_modal_reporte();
     if (e.target === modal_taller) cerrar_modal_taller();
+    if (e.target === modal_registro) cerrar_modal_registro();
 });
 
 //Maquinas
@@ -85,3 +97,10 @@ if (modal_taller) abrir_reporte.addEventListener("click", abrir_modal_reporte);
 const cerrar_taller = document.getElementById("cancelar_orden");
 if (modal_taller) cerrar_reporte.addEventListener("click", cerrar_modal_reporte);
 
+//Login
+
+const abrir_registro = document.getElementById("Registro");
+if (abrir_registro) abrir_registro.addEventListener("click", abrir_modal_registro);
+
+const cerrar_registro = document.getElementById("cerrar_modal_registro");
+if (cerrar_registro) cerrar_registro.addEventListener("click", cerrar_modal_registro);
