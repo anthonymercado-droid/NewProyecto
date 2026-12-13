@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <title>Coinova | Inicio de Sesión</title>
 </head>
+
 <body>
     <main class="login">
         <h1>Coinova</h1>
@@ -20,11 +22,36 @@
 
             <p id="errorLogin" class="login-error" role="alert" hidden></p>
 
+         <!--   <p id="Registro" class="Registro">Registrarse</p> -->
+
             <button type="submit" id="entrarBtn">Entrar</button>
         </form>
     </main>
 
-    <script src="js/login.js"></script>
-    
+  <!--  <div id="Modal_Registro" class="Modal">
+        <div class="Modal_Contenido_registro">
+            <h2>Crear Cuenta</h2>
+            <form id="formRegistro" novalidate>
+                <label for="regUsuario">Usuario:</label>
+                <input type="text" id="regUsuario" name="usuario" autocomplete="username" required>
+
+                <label for="regClave">Contraseña:</label>
+                <input type="password" id="regClave" name="clave" autocomplete="new-password" required>
+
+                <label for="regConfirmarClave">Confirmar contraseña:</label>
+                <input type="password" id="regConfirmarClave" name="confirmarClave" autocomplete="new-password" required>
+
+                <p id="errorRegistro" class="login-error" role="alert" hidden></p>
+
+                <button type="submit" id="registrarBtn">Registrarse</button>
+                <button type="button" id="cerrar_modal_registro">Cancelar</button>
+            </form>
+        </div>
+    </div> -->
+
+    <script src="../Negocio/login.js"></script>
+    <script src="../Negocio/Modals.js"></script>
+
 </body>
+
 </html>

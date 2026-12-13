@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Registro</title>
+</head>
+
+<body>
+    <header>
+        <h1>COINOVA</h1>
+        <hr>
+    </header>
+
+    <main class="container">
+        <aside>
+            <button type="button" id="tallerBtn">Taller</button>
+            <!--<button type="button" id="reportesBtn">Reportes</button>-->
+            <button type="button" id="inventarioBtn">Inventario</button>
+            <button type="button" id="SalasBtn">Salas</button>
+            <button type="button" id="volverBtn">Volver al menu</button>
+        </aside>
+
+        <section class="registro-pagina">
+            <div class="container_header registro-header">
+                <div>
+                    <h2>Gestión de Usuarios</h2>
+                    <p class="registro-header-sub">Crea cuentas nuevas y administra los accesos del personal</p>
+                </div>
+                <span class="badge badge-warn">Control de accesos</span>
+            </div>
+
+            <div class="registro-layout">
+                <!-- Columna izquierda: formulario de registro -->
+                <div class="registro-panel">
+                    <div class="registro-panel-titulo">
+                        <h3>Nuevo Usuario</h3>
+                        <p>Completa los datos para dar de alta una cuenta.</p>
+                    </div>
+
+                    <form id="formRegistro" class="registro-form" novalidate>
+                        <div class="campo-registro">
+                            <label for="regUsuario">Nombre de usuario</label>
+                            <input type="text" id="regUsuario" name="usuario" autocomplete="username" placeholder="Ej. jperez" required>
+                        </div>
+
+                        <div class="campo-registro">
+                            <label for="regRol">Rol en el sistema</label>
+                            <select id="regRol" name="rol">
+                                <option value="Tecnico">Técnico</option>
+                                <option value="DuenoSala">Dueño de Sala</option>
+                                <option value="Admin">Administrador</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-registro">
+                            <label for="regClave">Contraseña</label>
+                            <input type="password" id="regClave" name="clave" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required>
+                        </div>
+
+                        <div class="campo-registro">
+                            <label for="regConfirmarClave">Confirmar contraseña</label>
+                            <input type="password" id="regConfirmarClave" name="confirmarClave" autocomplete="new-password" placeholder="Repite la contraseña" required>
+                        </div>
+
+                        <p id="errorRegistro" class="login-error" role="alert" hidden></p>
+
+                        <div class="registro-acciones">
+                            <button type="button" id="cerrar_modal_registro">Limpiar</button>
+                            <button type="submit" id="registrarBtn">Crear cuenta</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Columna derecha: usuarios registrados -->
+                <div class="registro-lista-panel">
+                    <div class="registro-panel-titulo">
+                        <h3>Usuarios Registrados</h3>
+                        <p>Personal con acceso actual a COINOVA.</p>
+                    </div>
+
+                    <table class="table_Reportes">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaUsuarios">
+                            <tr>
+                                <td><strong>admin</strong></td>
+                                <td><span class="badge badge-warn">Administrador</span></td>
+                                <td><span class="badge badge-ok">Activo</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>carlos_tec</strong></td>
+                                <td><span class="badge badge-info">Técnico</span></td>
+                                <td><span class="badge badge-ok">Activo</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>sala_centro</strong></td>
+                                <td><span class="badge badge-ok">Dueño de Sala</span></td>
+                                <td><span class="badge badge-ok">Activo</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!--
+    <section>
+      <div class="dash">
+        <div class="card">
+          <h2>Total Máquinas</h2>
+          <p id="ID-Maquinas">--</p>
+        </div>
+        <div class="card card-bad">
+          <h2>Maquinas Dañadas</h2>
+          <p id="Estado-MaquinasD">--</p>
+        </div>
+        <div class="card card-ok">
+          <h2>Maquinas Funcionando</h2>
+          <p id="Estado-MaquinasF">--</p>
+        </div>
+        <div class="card card-info">
+          <h2>Cantidad de Repuestos</h2>
+          <p id="ID-Repuestos">--</p>
+        </div>
+      </div>
+      <div>
+        <div class="Card_Reportes">
+          <table id="table_Reportes" class="table_Reportes">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Tecnico</th>
+                <th>Asunto</th>
+                <th><button type="button" id="abrir_modal_reporte" class="btn_reporte">abrir</button></th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main> -->
+
+
+    <!--Modal para los reportes
+
+  <div id="Modal_Reporte" class="Modal">
+    <div class="Modal_Contenido_Reporte">
+      <h2>Detalle del Reporte</h2>
+
+      <p><strong>Sala:</strong> <span id="modal-cliente"></span></p>
+      <p><strong>Técnico:</strong> <span id="modal-tecnico"></span></p>
+      <p><strong>Asunto:</strong> <span id="modal-asunto"></span></p>
+      <p><strong>Descripción completa:</strong></p>
+      <p id="modal-descripcion"></p>
+
+      <button type="button" id="cerrar_modal_reporte">cerrar</button>
+    </div>
+  </div>-->
+
+    <script src="../Negocio/app.js"></script>
+    <script src="../Negocio/botones_menu.js"></script>
+    <script src="../Negocio/Modals.js"></script>
+</body>
+
+</html>

@@ -1,6 +1,7 @@
 const formLogin = document.getElementById("formLogin");
 const errorLogin = document.getElementById("errorLogin");
 const entrarBtn = document.getElementById("entrarBtn");
+const Registrarse = document.getElementById("Registro")
 
 function mostrarError(mensaje) {
     errorLogin.textContent = mensaje;
