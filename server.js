@@ -5,6 +5,9 @@ const path = require("path");
 const { obtenerConexion } = require("./Datos/conexion");
 const salaDatos = require("./Datos/Sala_db");
 const inventarioDatos = require("./Datos/inventario_db");
+const bcrypt = require("bcrypt");
+const registroDatos = require("./Datos/Registro");
+const indexDatos = require("./Datos/index");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -96,6 +99,62 @@ app.get("/api/inventario", async (req, res) => {
         res.status(500).json({error: error.message});
     }
 });
+
+/* Registro de usuarios */
+
+app.post("/api/registro", async (req, res) => {
+    try {
+        const {usuario, rol, clave, confirmarClave } = req.body;
+
+        if (!usuario || !clave || !confirmarClave) {
+            return res.status(400).json({ error: "Completa todos los campos"});
+        };
+
+        if (clave.length < 6) {
+            return res.status(400).json({ error: "la contraseña debe tener al menos 6 caracteres"});
+        }
+
+        if (clave !== confirmarClave) {
+            return res.status(400).json({ error: "las contraseñas no coinciden"});
+        };
+    
+
+    const claveHash = await bcrypt.hash(clave, 10);
+
+    await registroDatos.crearUsuario(usuario.trim(), claveHash, rol || "Tecnico");
+    res.status(201).json({ok: true, mensaje: "Usuario Creado Correctamente"});
+   } catch (error) {
+    console.error("Error al Registrar Usuario", error);
+    if (error.number === 2627 || error.number === 2601) {
+        return res.status(409).json({error: "Ese nombre de usuario ya existe"});
+    } 
+        res.status(500).json({error: error.message});
+   }
+});
+
+//Lista de Usuarios || Registro
+app.get ("/api/usuarios", async (req, res) => {
+    try {
+        const usuarios = await registroDatos.obtenerUsuarios();
+        res.json(usuarios);
+    } catch (error) {
+        console.error("Error al obtener usuarios", error);
+        res.status(500).json({error: error.message});
+    }
+});
+
+//Dashboard de la pagina principal
+app.get("/api/dashboard", async (req, res) => {
+    try {
+        const resumen = await indexDatos.obtenerResumenMaquinas();
+        res.json(resumen);
+    } catch (error) {
+        console.error("Error al obtener resumen:", error);
+        res.status(500).json({ error: error.message });
+    }
+});
+
+
 
 // 6. Encender el servidor
 app.listen(PORT, () => {
