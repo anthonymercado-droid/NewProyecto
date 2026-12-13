@@ -30,7 +30,7 @@
 
 body {
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  background: radial-gradient(circle at top right, #182238 0%, var(--bg) 55%);
+  background: #2b3648;
   color: var(--text);
   min-height: 100vh;
 }
@@ -113,10 +113,6 @@ aside button.nav-active {
   font-weight: 600;
 }
 
-/* =========================================
-   DASHBOARD (INDEX Y TIENDA)
-   ========================================= */
-
 section .dash {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -178,9 +174,6 @@ section .card.card-info p {
   color: var(--info);
 }
 
-/* =========================================
-   INVENTARIO (BARRA DE ACCIONES Y BUSCADOR)
-   ========================================= */
 
 .container_header {
   display: flex;
@@ -364,9 +357,6 @@ section .card.card-info p {
   border: 1px solid var(--border);
 }
 
-/* =========================================
-   MODALES
-   ========================================= */
 
 .Modal {
   position: fixed;
@@ -482,10 +472,6 @@ section .card.card-info p {
   margin-top: 16px;
 }
 
-/* =========================================
-   SECCIÓN SALAS
-   ========================================= */
-
 .container_Salas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -531,7 +517,6 @@ section .card.card-info p {
   font-size: 0.9rem;
 }
 
-/* Modal de Salas */
 
 .Modal_Sala_Contenido {
   max-width: 780px;
@@ -600,11 +585,7 @@ section .card.card-info p {
   border: 1px solid rgba(245, 158, 11, 0.4);
 }
 
-/* =========================================
-   SECCIÓN TALLER
-   ========================================= */
 
-/* Colores semánticos automáticos para las tarjetas del Taller */
 section .card:has(#Taller-Operativas) {
   border-top-color: var(--ok);
 }
@@ -664,7 +645,6 @@ section .card:has(#Taller-CostoTotal) p {
   border-color: var(--gold);
 }
 
-/* Tabla del Taller: subtítulos, estados y botones de acción */
 #tabla-taller td small {
   color: var(--muted);
   font-size: 0.8rem;
@@ -712,7 +692,7 @@ section .card:has(#Taller-CostoTotal) p {
 
 .table td.acciones button[data-accion="finalizar"]:hover {
   background-color: var(--ok);
-  color: #0b131e;
+  color: #e0e3e6;
 }
 
 .table td.acciones button[data-accion="noreparable"] {
@@ -850,9 +830,6 @@ section .card:has(#Taller-CostoTotal) p {
   margin-top: 16px;
 }
 
-/* =========================================
-   DISEÑO RESPONSIVO (PANTALLAS PEQUEÑAS)
-   ========================================= */
 
 @media (max-width: 768px) {
   .container,
@@ -874,3 +851,100 @@ section .card:has(#Taller-CostoTotal) p {
     text-align: center;
   }
 }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #2b3648;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 6px;
+  background: linear-gradient(90deg, var(--gold), #fde68a, var(--info));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-sub { color: var(--muted); margin: 8px 0 24px; }
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.login-card label {
+  margin: 14px 0 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.login-card label:first-of-type { margin-top: 0; }
+
+.login-card input {
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-card input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245, 184, 61, 0.2);
+}
+
+.login-error {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bad-soft);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: #fda4af;
+  font-size: 0.9rem;
+}
+
+.login-error[hidden] { display: none; }
+
+.login-card button {
+  margin-top: 22px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--gray);
+  color: #1a1a1a;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.login-card button:hover { background: var(--gold-hover); transform: translateY(-2px); }
+.login-card button:disabled { opacity: 0.6; cursor: wait; transform: none; }

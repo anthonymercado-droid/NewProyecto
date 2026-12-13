@@ -1,3 +1,9 @@
+<<<<<<< HEAD
+const {sql, obtenerConexion} = require("./conexion"); 
+
+async function ObtenerMaquinas()
+
+=======
 const { sql, obtenerConexion } = require("./conexion");
 
 async function ObtenerMaquinas() {
@@ -16,3 +22,4 @@ async function ObtenerRepuestos() {
 }
 
 module.exports = { ObtenerMaquinas, ObtenerRepuestos }
+>>>>>>> 1b726fdc71c0a44ae9c6235d1780a16ae75dffa0
