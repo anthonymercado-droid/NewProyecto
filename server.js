@@ -6,7 +6,7 @@ const { obtenerConexion } = require("./Datos/conexion");
 const salaDatos = require("./Datos/Sala_db");
 const inventarioDatos = require("./Datos/inventario_db");
 const bcrypt = require("bcrypt");
-const registroDatos = require("./Negocio/Registro");
+const registroDatos = require("./Datos/Registro");
 const indexDatos = require("./Datos/index");
 
 const app = express();
