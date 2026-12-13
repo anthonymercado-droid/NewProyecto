@@ -2,7 +2,7 @@ require("dotenv").config();
 
 const express = require("express");
 const path = require("path");
-const { obtenerConexion } = require("./Datos/conexion");
+const { obtenerConexion } = require("./Negocio/conexion");
 const salaDatos = require("./Datos/Sala_db");
 const inventarioDatos = require("./Datos/inventario_db");
 const bcrypt = require("bcrypt");
