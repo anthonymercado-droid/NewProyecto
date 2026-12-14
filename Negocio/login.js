@@ -45,4 +45,3 @@ formLogin.addEventListener("submit", async (e) => {
         entrarBtn.textContent = "Entrar";
     }
 });
-    

@@ -13,3 +13,4 @@ async function obtenerResumenMaquinas() {
 }
 
 module.exports = { obtenerResumenMaquinas };
+

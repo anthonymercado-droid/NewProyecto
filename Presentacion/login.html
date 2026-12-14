@@ -4,68 +4,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COINOVA | Innovación & Monedas</title>
     <link rel="stylesheet" href="style.css">
+    <title>Coinova | Inicio de Sesión</title>
 </head>
 
 <body>
-    <header>
-        <h1>COINOVA</h1>
-        <hr>
-    </header>
+    <main class="login">
+        <h1>Coinova</h1>
+        <p class="login-sub">Inicia sesion para continuar</p>
 
-    <main class="container">
-        <aside>
-            <button type="button" id="tallerBtn">Taller</button>
-            <!--<button type="button" id="reportesBtn">Reportes</button>-->
-            <button type="button" id="inventarioBtn">Inventario</button>
-            <!--<button type="button" id="clientesBtn">Clientes</button>-->
-            <button type="button" id="volverBtn">Volver al menu</button>
-        </aside>
+        <form id="formLogin" class="login-card" novalidate>
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="usuario" name="usuario" autocomplete="username" autofocus required>
 
-        <section>
-            <div class="dash">
+            <label for="clave">Contraseña:</label>
+            <input type="password" id="clave" name="clave" autocomplete="current-password" required>
 
-                <div class="card">
-                    <h2 id="Nombre_Tienda">--</h2>
-                    <div class="Card_Reportes">
-                        <table id="table_Reportes" class="table_Reportes">
-                            <thead>
-                                <tr>
-                                    <th>Nombre</th>
-                                    <th>Cant_Maquinas</th>
-                                    <th><button type="button" id="abrir_modal_reporte" class="btn_reporte">Historial</button></th>
-                                </tr>
-                                </thead>
-                                <tbody id="cuerpo-tabla">
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-        </section>
+            <p id="errorLogin" class="login-error" role="alert" hidden></p>
+
+         <!--   <p id="Registro" class="Registro">Registrarse</p> -->
+
+            <button type="submit" id="entrarBtn">Entrar</button>
+        </form>
     </main>
 
+  <!--  <div id="Modal_Registro" class="Modal">
+        <div class="Modal_Contenido_registro">
+            <h2>Crear Cuenta</h2>
+            <form id="formRegistro" novalidate>
+                <label for="regUsuario">Usuario:</label>
+                <input type="text" id="regUsuario" name="usuario" autocomplete="username" required>
 
-    <!--Modal para los reportes-->
+                <label for="regClave">Contraseña:</label>
+                <input type="password" id="regClave" name="clave" autocomplete="new-password" required>
 
-    <div id="Modal_Reporte" class="Modal">
-        <div class="Modal_Contenido_Reporte">
-            <h2>Detalle del Reporte</h2>
+                <label for="regConfirmarClave">Confirmar contraseña:</label>
+                <input type="password" id="regConfirmarClave" name="confirmarClave" autocomplete="new-password" required>
 
-            <p><strong>Cliente:</strong> <span id="modal-cliente"></span></p>
-            <p><strong>Técnico:</strong> <span id="modal-tecnico"></span></p>
-            <p><strong>Asunto:</strong> <span id="modal-asunto"></span></p>
-            <p><strong>Descripción completa:</strong></p>
-            <p id="modal-descripcion"></p>
+                <p id="errorRegistro" class="login-error" role="alert" hidden></p>
 
-            <button type="button" id="cerrar_modal_reporte">cerrar</button>
+                <button type="submit" id="registrarBtn">Registrarse</button>
+                <button type="button" id="cerrar_modal_registro">Cancelar</button>
+            </form>
         </div>
-    </div>
+    </div> -->
 
-    <script src="../Negocio/app.js"></script>
-    <script src="../Negocio/botones_menu.js"></script>
+    <script src="../Negocio/login.js"></script>
     <script src="../Negocio/Modals.js"></script>
+
 </body>
 
 </html>

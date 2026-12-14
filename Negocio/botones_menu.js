@@ -43,23 +43,3 @@ if (btn_registro)
         console.log("Se presiono el boton del registro");
         window.location.href = "Registro.html";
     });
-
-    // Botón de sesión: muestra "Cerrar sesión (usuario)" y cierra la sesión
-const btn_usuario = document.getElementById("Usuario");
-
-if (btn_usuario) {
-    fetch("/api/sesion")
-        .then((res) => (res.ok ? res.json() : null))
-        .then((u) => {
-            if (u && u.nombre) btn_usuario.textContent = `Cerrar sesión (${u.nombre})`;
-        })
-        .catch(() => {});
-
-    btn_usuario.addEventListener("click", async () => {
-        try {
-            await fetch("/api/logout", { method: "POST" });
-        } finally {
-            window.location.href = "/login.html";
-        }
-    });
-}
