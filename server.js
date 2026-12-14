@@ -15,13 +15,21 @@ const PORT = process.env.PORT || 3000;
 // 2. Permitir que el servidor reciba datos en formato JSON
 app.use(express.json());
 
-// 3. Servir tus carpetas actuales (Presentacion y Negocio)
-app.use(express.static(path.join(__dirname, "Presentacion")));
+// 3. Servir archivos estáticos sin abrir index.html automáticamente
+app.use(express.static(path.join(__dirname, "Presentacion"), {
+    index: false
+}));
+
 app.use("/Negocio", express.static(path.join(__dirname, "Negocio")));
 
-// 4. Al entrar a http://localhost:3000/ abre Index.html
+// 4. Página inicial: enviar al login
 app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "Presentacion", "Index.html"));
+    res.redirect("/login");
+});
+
+// Mostrar formulario de inicio de sesión
+app.get("/login", (req, res) => {
+    res.sendFile(path.join(__dirname, "Presentacion", "login.html"));
 });
 
 // 5. Ruta de prueba para comprobar que Node responde
