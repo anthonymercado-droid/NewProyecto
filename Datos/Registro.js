@@ -16,6 +16,23 @@ async function obtenerUsuarios() {
         .query("SELECT ID_usuario, Nombre_Usuario, Rol, Estado FROM Usuarios");
     return resultado.recordset;
 }
-module.exports = { crearUsuario, obtenerUsuarios };
+
+async function eliminarUsuario(id) {
+    const pool = await obtenerConexion();
+    await pool.request()
+        .input("ID_usuario", sql.Int, id)
+        .execute("Eliminar_Usuario");
+}
+
+async function editarUsuario(id, rol, estado) {
+    const pool = await obtenerConexion();
+    await pool.request()
+        .input("ID_usuario", sql.Int, id)
+        .input("Rol", sql.VarChar, rol)
+        .input("Estado", sql.VarChar, estado)
+        .execute("Editar_Usuario");
+}
+
+module.exports = { crearUsuario, obtenerUsuarios, eliminarUsuario, editarUsuario };
 
 

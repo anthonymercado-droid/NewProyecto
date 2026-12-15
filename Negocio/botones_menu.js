@@ -6,7 +6,36 @@ const btn_tienda = document.getElementById("TiendaBtn");
 const btn_Salas = document.getElementById("SalasBtn");
 const btn_taller = document.getElementById("tallerBtn");
 const btn_registro = document.getElementById("registroBtn");
+const btn_login = document.getElementById("SesionBtn");
 
+if (btn_login)
+    btn_login.addEventListener("click", async () => {
+        try {
+            await fetch("/api/logout", { method: "POST" });
+        } catch (error) {
+            console.error("Error al cerrar sesión:", error);
+        }
+        window.location.href = "login.html";
+    });
+
+async function mostrarUsuarioActivo() {
+    const usuarioEl = document.getElementById("usuarioActivo");
+    if (!usuarioEl) return;
+
+    try {
+        const res = await fetch("/api/sesion");
+        if (!res.ok) return;
+        const datos = await res.json();
+        if (datos.usuario && datos.usuario.nombre) {
+            usuarioEl.textContent = datos.usuario.nombre;
+            usuarioEl.hidden = false;
+        }
+    } catch (error) {
+        console.error("Error al consultar sesión:", error);
+    }
+}
+
+mostrarUsuarioActivo();
 
 if (btn_inventario)
     btn_inventario.addEventListener("click", () => {
